@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mprompting-coordinator": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/mprompting/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

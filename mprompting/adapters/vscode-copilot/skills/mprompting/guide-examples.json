@@ -1,0 +1,108 @@
+{
+  "examples": [
+    {
+      "title": "Fix a prompt that returns the wrong format",
+      "task": "My support-ticket classifier prompt returns long explanations instead of one label. Here is the prompt; fix it and tell me what you changed.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "prompt-craft",
+          "intent": "prompt.improve",
+          "reason": "An existing prompt for one LLM call gives off-format output; the user wants it repaired with the changes explained.",
+          "needs": [
+            {
+              "requires": "technique-select",
+              "applies": false,
+              "reason": "A single-label classification needs an explicit instruction and output format, not a reasoning or tool technique."
+            }
+          ]
+        }
+      ],
+      "reason": "One step: read the prompt and its failing output, apply the guide's tips on instruction, specificity and output format, and list each change with its page.",
+      "questions": []
+    },
+    {
+      "title": "Write a prompt that has to reason",
+      "task": "Write a prompt that decides whether a contract clause is enforceable and shows its reasoning before the verdict.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "technique-select",
+          "intent": "technique.choose-or-apply",
+          "reason": "The task asks for reasoning before an answer and names no technique; the technique pages say which one fits and where it fails."
+        },
+        {
+          "capability": "prompt-craft",
+          "intent": "prompt.write",
+          "reason": "Write the final prompt on the chosen technique.",
+          "needs": [
+            {
+              "requires": "technique-select",
+              "applies": true,
+              "reason": "Multi-step reasoning is required and the user did not name the technique."
+            }
+          ]
+        }
+      ],
+      "reason": "Choose the technique from its page, then write the prompt on the recorded plan.",
+      "questions": []
+    },
+    {
+      "title": "Hand a task to a coding agent",
+      "task": "Turn this into a prompt I can paste into a coding agent: migrate our settings module from YAML to TOML in this repository, keep the public API, and prove it with tests.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "prompt-contract",
+          "intent": "contract.new",
+          "reason": "The user wants a copy-ready task that an agent carries out on its own in a repository, with scope, verification and a completion bar."
+        }
+      ],
+      "reason": "One step: resolve the contract, read the repository for real paths and commands, set authority, draft outcome-first, bind completion to tests, prune and deliver.",
+      "questions": []
+    },
+    {
+      "title": "Design an agent and check it against injection",
+      "task": "We are building a research agent that searches the web and reads the pages it finds. Write its system prompt, and tell me how exposed it is to instructions hidden in those pages.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "agent-context",
+          "intent": "agent.context-design",
+          "reason": "The standing context of an agent is being designed: system prompt, instructions, tool usage and error handling."
+        },
+        {
+          "capability": "prompt-risk-review",
+          "intent": "risk.adversarial",
+          "reason": "The agent reads untrusted web pages, and the user asks how exposed it is to injected instructions."
+        }
+      ],
+      "reason": "Design the context first; the review then reads the recorded context, maps where untrusted text meets instructions and gives the guide's defenses with their limits.",
+      "questions": []
+    },
+    {
+      "title": "A request that could mean two different prompts",
+      "task": "Write me a prompt for code review.",
+      "stack_tokens": [],
+      "status": "needs_clarification",
+      "selections": [],
+      "reason": "A prompt that asks a chat model to review a pasted diff and a task that sends a coding agent to review a repository on its own are different artifacts with different methods.",
+      "questions": [
+        "Will this prompt go to a model together with the code to review, or to an agent that inspects the repository and runs checks on its own?"
+      ]
+    },
+    {
+      "title": "A request outside the catalog",
+      "task": "Which papers on RAG evaluation came out this year?",
+      "stack_tokens": [],
+      "status": "no_match",
+      "selections": [],
+      "reason": "A literature lookup: the package writes, optimizes and reviews prompts and holds no list of papers.",
+      "questions": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "decisions": [
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Introduction section (pages/introduction/*.en.mdx, pages/introduction.en.mdx), pages/guides/optimizing-prompts.en.mdx, pages/applications/workplace_casestudy.en.mdx and the Prompt Hub (pages/prompts/**)",
+      "form": "capability",
+      "targets": [
+        "prompt-craft"
+      ],
+      "reason": "Breadth: useful only when a prompt is being written or repaired. Timing: works as well loaded when the task arrives. Authority: none claimed. Cost of always-on: the tips alone are about 7,800 characters, paid by every session of a host that mostly does other work. On demand, with the pages as the full version behind a compact body."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Prompting Techniques section (pages/techniques.en.mdx, pages/techniques/*.en.mdx) and pages/guides/reasoning-llms.en.mdx",
+      "form": "capability",
+      "targets": [
+        "technique-select"
+      ],
+      "reason": "Eighteen technique pages, each with its own applicability and limits; a task needs one or two of them. Kept as one capability that shortlists and opens the page, because choosing among them is one responsibility. Also a conditional stage of prompt-craft (needs). The reasoning models guide travels because the capability opens it before proposing chain-of-thought for a model with native thinking."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "AI Agents section (pages/agents.en.mdx, pages/agents/*.en.mdx), pages/guides/context-engineering-guide.en.mdx and pages/applications/function_calling.en.mdx",
+      "form": "capability",
+      "targets": [
+        "agent-context"
+      ],
+      "reason": "Applies only when an agentic system is being designed. Three intents (workflow or agent, context, tool definitions) share one owner because the pages treat them as one design and overlap heavily (three pages on context engineering describe the same deep research agent)."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Risks & Misuses section (pages/risks.en.mdx, pages/risks/*.en.mdx) and the adversarial and truthfulness examples of the Prompt Hub",
+      "form": "capability",
+      "targets": [
+        "prompt-risk-review"
+      ],
+      "reason": "A review a task asks for, not a rule for every session: the page itself says no defense is complete, so text that acts by itself would promise more than the source does. Reads the outputs of the three authoring capabilities."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Models section (pages/models/**) and the guides on 4o image generation and Deep Research; the Applications recipes (synthetic data, code prompts, prompt functions, context caching, fine-tuning); the LLM Research Findings section and the lists of papers, readings, tools, datasets and notebooks; the twelve notebooks (notebooks/*.ipynb); the site's index, about, courses and services pages",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Owner decision of 2026-12-05, after version 0.1.0 carried them as three capabilities: MPrompting is a simple plugin for writing and optimizing prompts, and the owner kept five jobs. Notes on single models, recipes for other applications and a reference lookup are neighbouring work, not prompt writing; the notebooks are optional runs against provider APIs, and without them the package reads no API key. None of these files is selected any more. The guardrail sections of three model pages, which the risk review used to open, went with them."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Course advertising blocks inside the selected pages (CoursesSection, CoursePromo, Callout with a discount code)",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Marketing, not method. The blocks stay inside the packaged pages, which are untouched, and no capability step carries them."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Translations (pages in thirteen languages, ar-pages/), the site's code (components/, pages/_app.tsx, pages/api/, theme and build files), the figures (img/), guides/ (the first edition in Markdown), lecture/ (slides as PDF), README.md, CLAUDE.md and infographic-review.html",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Not selected. Translations repeat the English edition, which is the most complete. The site's code renders pages. guides/ was compared line by line and repeats pages/ (sources.json, omissions). Figures: no licence stated for the many reproduced from papers, so not declared as media; open for the owner. The lecture PDF is 3 MB of slides named by no selected page. CLAUDE.md is the repository's own instruction file for its maintainers."
+    },
+    {
+      "source": "writing-great-prompt",
+      "content": "skills/writing-great-prompt/SKILL.md and references/prompt-contract.md",
+      "form": "capability",
+      "targets": [
+        "prompt-contract"
+      ],
+      "reason": "A seven-section procedure with its own completion condition per section, used when a task prompt for an agent is written or upgraded. Breadth: only those tasks. Authority: none claimed over the session. On demand; the two originals travel as the full version (14,094 bytes) behind the body. Harmonized with the guide: beside prompt-craft, after agent-context, before prompt-risk-review (ROUTER.md)."
+    },
+    {
+      "source": "writing-great-prompt",
+      "content": "skills/writing-great-prompt/agents/openai.yaml (display name, short description and default prompt for one host) and the other twenty skills of the repository",
+      "form": "dropped",
+      "targets": [],
+      "reason": "openai.yaml is the skill's own registration for one host; the package's skill mprompting does that work on every host. The other skills are outside this source's intake goal, set by the owner's link to this one skill."
+    }
+  ]
+}

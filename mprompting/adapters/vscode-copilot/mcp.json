@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "mprompting-coordinator": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/mprompting/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

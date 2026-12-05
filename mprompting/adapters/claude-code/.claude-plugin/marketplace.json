@@ -1,0 +1,17 @@
+{
+  "name": "mprompting",
+  "owner": {
+    "name": "Muro contributors"
+  },
+  "metadata": {
+    "description": "MPrompting, installed from this folder"
+  },
+  "plugins": [
+    {
+      "name": "mprompting",
+      "source": "./",
+      "description": "MPrompting \u2014 unified multi-host coordinator plugin",
+      "version": "0.0.1"
+    }
+  ]
+}
