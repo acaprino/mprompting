@@ -3,7 +3,7 @@
     "slug": "mprompting",
     "name": "MPrompting",
     "command": "mprompting",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "Use when writing a prompt or system message, fixing or optimizing a prompt whose output is vague, off-format or inconsistent, choosing or applying a prompting technique (few-shot, chain-of-thought, self-consistency, prompt chaining, ReAct and the others), writing a copy-ready task prompt for a coding or reasoning agent, designing an agent's system prompt, context and tool definitions, or reviewing a prompt against injection, leaking, jailbreaks, bias or made-up answers. Not for doing the task a prompt would ask for (translate, summarize, write code), a shell prompt, or a code security audit.",
     "replaces": [
       "writing-great-prompt"
