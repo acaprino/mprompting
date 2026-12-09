@@ -1,6 +1,6 @@
 {
   "name": "mprompting",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "MPrompting \u2014 unified multi-host coordinator plugin",
   "skills": "./skills/"
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mprompting-mcp",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "MPrompting: MCP servers of the unified plugin"
 }
