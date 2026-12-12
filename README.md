@@ -2,7 +2,7 @@
 
 A plugin for writing and optimizing prompts, built with [Muro](https://github.com/acaprino/muro) (`.mp`) for Claude Code, Codex, OpenCode, Pi, Hermes Agent, Antigravity CLI and VS Code Copilot.
 
-`mprompting.mp` is the only source. Pushing it to `main` validates it, checks the pinned upstream sources, regenerates `mprompting/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` and `releases/<tag>.md`, and publishes the GitHub Release (`mprompting-v<version>`). Never edit a generated path by hand: change the file in Muro.
+`mprompting.mp` is the only source. Pushing it to `main` validates it, rebuilds from packaged inputs, runs the lab and tests, regenerates `mprompting/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` and `releases/<tag>.md`, and publishes the GitHub Release (`mprompting-v<version>`). Never edit a generated path by hand: change the file in Muro.
 
 ## What it does
 
@@ -16,7 +16,7 @@ One skill, `mprompting`. Ask in your own words; it picks the job.
 | Design an agent's context and tools | "Write the system prompt and tool definitions for a research agent." |
 | Review a prompt for risk | "Can a user make my chatbot reveal its instructions?" |
 
-Everything loads on demand: no session text, no hook, no MCP server, no API key.
+The source methods load on demand and require no API key. Muro supplies discovery instructions and the local coordinator for supported hosts.
 
 ## What it absorbs
 
@@ -44,3 +44,11 @@ Everything loads on demand: no session text, no hook, no MCP server, no API key.
   codex plugin add mprompting@mprompting
   ```
 - **Other harnesses:** follow `mprompting/adapters/<harness>/INSTALL.md`, or run `muro project extract mprompting.mp --harness <harness> --out <dir>`.
+
+## Store lab
+
+For each new version, the [release workflow](.github/workflows/release.yml) checks
+the project, rebuilds from packaged inputs, replays the carried plugin and runs the
+store tests before publication. The [local procedure](AGENTS.md) explains how to
+inspect missing intents and ambiguous alternatives. Replay uses declared answers.
+Evaluate model routing and activation separately.

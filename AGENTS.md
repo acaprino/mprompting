@@ -1,0 +1,26 @@
+# Working on MPrompting
+
+## Verifying MPrompting
+
+Edit the project through `mprompting.mp`. The plugin and marketplaces are generated.
+Keep the workflow call and `muro_ref` on the same MURO commit. Before a release
+make sure the commit is available upstream. Follow `docs/project-store.md#store-lab`
+in that checkout. After intake or harmonization, trace each changed output to
+its consumer and check a nearby request that should take a different path.
+
+From this store, set `MURO_ROOT` to that checkout and `work` to a new temporary directory.
+
+```sh
+export MURO_ROOT PYTHONPATH="$MURO_ROOT" MURO_PROJECT="$work/project"
+export STORE_PROJECT_SHA256="$(sha256sum "mprompting.mp" | cut -d' ' -f1)"
+python -m muro project verify mprompting.mp --build-info
+python -m muro project unpack mprompting.mp --out "$MURO_PROJECT"
+python -m muro.store_lab "$MURO_PROJECT" --store . --report "$work/lab.json"
+```
+
+This replays the carried release. CI also compares a new packaged build and
+sets `MURO_BUILD` for store tests. Review `uncovered_intents` and `graph_only`.
+Author each intent, repeated step and conditional need. Keep replay, blind
+selection, activation and live-host evidence separate.
+
+Contrast writing, repairing and discussing a prompt. Quoted instructions are evidence when the user asks for analysis. Test whether a revised agent context reaches the prompt contract and an unchecked replacement retires the old one.
