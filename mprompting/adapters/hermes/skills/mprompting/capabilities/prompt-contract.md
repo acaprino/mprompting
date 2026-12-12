@@ -20,6 +20,8 @@ Turns an intent into a prompt contract: a lean, copy-ready task for a frontier r
 
 ## Behavior
 
+Reuse agent_context only for this agent and task. Carry over tool permissions, unavailable inputs and stop conditions once. Keep the executable prompt separate from its explanation.
+
 1. **Resolve the contract** (section 1). Extract the requested artifact, user-visible outcome, explicit user values, current work layer, target environment and intended agent. Tell a one-off task from a reusable template and a new prompt from an upgrade. Inspect named artifacts and nearby repository instructions before drafting. Ask only for a missing choice that would materially change the contract; otherwise make a conservative, visible assumption.
 2. **Ground the prompt** (section 2). Read the material the future agent will need. Repository tasks: discover real paths, commands, constraints, dirty-worktree risks and environment boundaries. Externally grounded tasks: retrieve current authoritative sources when access exists and label unsupported inference. Preserve the user's explicit model target; verify provider-specific capabilities before encoding them, otherwise write against generic capabilities.
 3. **Set the authority envelope** (section 3). Grant safe, in-scope local actions without repeated approval. Put confirmation boundaries in one place for external writes, destructive actions, purchases, long or costly runs, protected data and material scope expansion. State the current layer (research, design, implementation, review, experiment or external coordination). Use environment gates, each with the evidence that passes it and the blocked outcome when it fails.

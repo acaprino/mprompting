@@ -1,0 +1,134 @@
+{
+  "plugin": {
+    "slug": "mprompting",
+    "name": "MPrompting",
+    "command": "mprompting",
+    "version": "0.0.5",
+    "description": "Use when writing or fixing a prompt, system message or coding agent task, choosing a prompting technique or sampling settings, designing agent context and tools, or reviewing prompts for injection, disclosure, bias and unsupported answers. Symptoms include ignored instructions, inconsistent labels, broken formats, invented facts, repeated searches, wrong tool calls or skipped steps. Exclude shell prompts, code security audits and requests to perform the underlying translation, summary or coding task.",
+    "replaces": [
+      "writing-great-prompt"
+    ]
+  },
+  "stack": {
+    "detectors": [],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "id": "prompt-engineering-guide",
+      "repo_url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "commit": "57673726396dd94acb23bdb1e67f27c78ee85a8e",
+      "pin": "head",
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "copyright": "Copyright (c) 2022 DAIR.AI",
+      "selected_paths": [
+        "pages/introduction.en.mdx",
+        "pages/introduction/*.en.mdx",
+        "pages/introduction/*_meta.en.json",
+        "pages/techniques.en.mdx",
+        "pages/techniques/*.en.mdx",
+        "pages/techniques/*_meta.en.json",
+        "pages/agents.en.mdx",
+        "pages/agents/*.en.mdx",
+        "pages/agents/*_meta.en.json",
+        "pages/risks.en.mdx",
+        "pages/risks/*.en.mdx",
+        "pages/risks/*_meta.en.json",
+        "pages/prompts.en.mdx",
+        "pages/prompts/*.en.mdx",
+        "pages/prompts/*_meta.en.json",
+        "pages/guides/optimizing-prompts.en.mdx",
+        "pages/guides/reasoning-llms.en.mdx",
+        "pages/guides/context-engineering-guide.en.mdx",
+        "pages/applications/workplace_casestudy.en.mdx",
+        "pages/applications/function_calling.en.mdx"
+      ],
+      "excluded_paths": [],
+      "omissions": [
+        {
+          "paths": [
+            "notebooks"
+          ],
+          "reason": "Owner decision of 2026-12-05: MPrompting is a plugin for writing and optimizing prompts, and it runs no code. The twelve notebooks are demonstrations that call provider APIs with the reader's own keys (OpenAI, Fireworks, Together, Mistral, Gemini, Serper and others). The selected pages hold the prompts and the sample code of each technique in their own text; a page's link to a notebook is a pointer to an optional run, not a step of the method."
+        },
+        {
+          "paths": [
+            "guides"
+          ],
+          "reason": "The first edition of the guide as eight Markdown files, kept in the repository beside the site. Read and compared line by line with the English pages: 346 of their 532 prose lines are verbatim in pages/, and the rest are tables of contents, section links, 'under heavy development' notes and wording the pages replaced (they test with text-davinci-003 where the pages use gpt-3.5-turbo)."
+        },
+        {
+          "paths": [
+            "README.md"
+          ],
+          "reason": "The repository's front page: announcements, the table of contents of the site, how to run the site locally and course promotion."
+        },
+        {
+          "paths": [
+            "img"
+          ],
+          "reason": "Figures of the site (216 files, about 70 MB). Many are reproduced from third-party papers and posts with only an 'Image Source' credit, and the repository states no licence for them, so they are not declared as media (ADR-0027). The pages are read as text: a capability says where a page's content is in a figure. Open for the owner: the figures DAIR.AI drew itself could travel after a per-file rights review."
+        },
+        {
+          "paths": [
+            "components"
+          ],
+          "reason": "React components and icons of the Next.js site (course cards, screenshot wrapper, file listings). They render the pages on promptingguide.ai and carry no prompt engineering content."
+        },
+        {
+          "paths": [
+            "pages/*.ar.mdx",
+            "pages/*.ar.json",
+            "pages/*.ca.mdx",
+            "pages/*.ca.json",
+            "pages/*.de.mdx",
+            "pages/*.de.json",
+            "pages/*.es.mdx",
+            "pages/*.es.json",
+            "pages/*.fi.mdx",
+            "pages/*.fi.json",
+            "pages/*.fr.mdx",
+            "pages/*.fr.json",
+            "pages/*.it.mdx",
+            "pages/*.it.json",
+            "pages/*.jp.mdx",
+            "pages/*.jp.json",
+            "pages/*.kr.mdx",
+            "pages/*.kr.json",
+            "pages/*.pt.mdx",
+            "pages/*.pt.json",
+            "pages/*.ru.mdx",
+            "pages/*.ru.json",
+            "pages/*.tr.mdx",
+            "pages/*.tr.json",
+            "pages/*.zh.mdx",
+            "pages/*.zh.json"
+          ],
+          "reason": "Translations of the English pages into thirteen languages. The English edition is the one the guide is written in and the most complete (156 files against 2 to 117 per translation); the host answers in the user's language from it. The Prompt Hub category pages name their folders, which hold German and Chinese copies beside the English examples that travel."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Absorb from the English edition of DAIR.AI's Prompt Engineering Guide (promptingguide.ai) what a plugin for writing and optimizing prompts needs: the fundamentals of a prompt and of LLM settings, the prompting techniques, the Prompt Hub examples, AI agents and context engineering with tool definitions, and the risks (adversarial prompting, bias, factuality). The guide is a documentation site, not a skill: its pages are the method, opened by file and section when a task needs them. Owner decision of 2026-12-05: the notes on single models, the research findings, the reading lists, the application recipes and the notebooks are outside this package, with the translations, the site's code, its figures and its course promotion."
+      }
+    },
+    {
+      "id": "writing-great-prompt",
+      "repo_url": "https://github.com/pengqianhan/open-paper-skills",
+      "commit": "ece1b2946bc406353cbbab93e74be685b281b9aa",
+      "pin": "head",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 pengqianhan",
+      "selected_paths": [
+        "skills/writing-great-prompt/SKILL.md",
+        "skills/writing-great-prompt/references/prompt-contract.md"
+      ],
+      "excluded_paths": [],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Absorb the writing-great-prompt skill: authoring a prompt contract for frontier reasoning and coding agents (a new implementation prompt, a phased agent task, a copy-ready prompt, or an evidence-based upgrade of an existing prompt), with its prompt-contract reference. Only this skill of the repository is in scope; the other skills of open-paper-skills are not part of this package."
+      }
+    }
+  ]
+}

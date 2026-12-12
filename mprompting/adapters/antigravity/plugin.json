@@ -1,7 +1,7 @@
 {
   "name": "mprompting",
   "displayName": "MPrompting",
-  "version": "0.0.3",
+  "version": "0.0.5",
   "description": "MPrompting — unified multi-host coordinator plugin",
   "author": {
     "name": "Muro contributors"

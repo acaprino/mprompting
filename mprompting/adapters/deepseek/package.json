@@ -1,0 +1,26 @@
+{
+  "name": "mprompting",
+  "version": "0.0.5",
+  "type": "module",
+  "main": "./deepseek.mjs",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "muro": {
+    "command": "mprompting",
+    "servers": [
+      {
+        "name": "mprompting-coordinator",
+        "command": "python",
+        "args": [
+          "<package_root>/muro.py",
+          "coordinator-server"
+        ],
+        "env": {}
+      }
+    ],
+    "commands": []
+  }
+}

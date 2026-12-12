@@ -103,6 +103,31 @@
       "selections": [],
       "reason": "A literature lookup: the package writes, optimizes and reviews prompts and holds no list of papers.",
       "questions": []
+    },
+    {
+      "title": "Contesto, incarico e controllo delle fonti",
+      "task": "Progetta il contesto di un agente di ricerca, scrivi il contratto operativo da incollare e controllalo per citazioni inventate.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "agent-context",
+          "intent": "agent.context-design",
+          "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti."
+        },
+        {
+          "capability": "prompt-contract",
+          "intent": "contract.new",
+          "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti."
+        },
+        {
+          "capability": "prompt-risk-review",
+          "intent": "risk.bias-and-factuality",
+          "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti."
+        }
+      ],
+      "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti.",
+      "questions": []
     }
   ]
 }
