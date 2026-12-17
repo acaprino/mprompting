@@ -1,6 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mprompting",
-  "version": "0.0.5",
-  "description": "MPrompting \u2014 unified multi-host coordinator plugin"
+  "version": "0.0.6",
+  "description": "MPrompting \u2014 unified multi-host coordinator plugin",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json"
+    }
+  }
 }

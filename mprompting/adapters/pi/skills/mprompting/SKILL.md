@@ -1,6 +1,6 @@
 ---
 name: mprompting
-description: "Use when writing or fixing a prompt, system message or coding agent task, choosing a prompting technique or sampling settings, designing agent context and tools, or reviewing prompts for injection, disclosure, bias and unsupported answers. Symptoms include ignored instructions, inconsistent labels, broken formats, invented facts, repeated searches, wrong tool calls or skipped steps. Exclude shell prompts, code security audits and requests to perform the underlying translation, summary or coding task. MPrompting AI-routed coordinator: use it also when this work comes up inside a larger task. Never invoke a skill it absorbs: writing-great-prompt."
+description: "Use when writing, optimizing or configuring a prompt, system message, structured-output or extraction prompt, or coding-agent task contract; choosing a prompting or token-efficient reasoning technique; designing agent context, tool schemas or skill/subagent trigger descriptions; writing LLM-as-judge prompts or auditing prompt/RAG eval suites; auditing or authoring durable AGENTS.md and CLAUDE.md files; or reviewing prompts and tool boundaries for injection, leaking, bias and hallucinations. Symptoms include ignored rules, broken JSON, high token burn, wrong tool calls, drifting AGENTS.md, biased judges or skipped steps. Exclude shell prompts, non-LLM code security audits and running the underlying task. MPrompting AI-routed coordinator: use it also when this work comes up inside a larger task. Never invoke a skill it absorbs: writing-great-prompt."
 ---
 
 # MPrompting
@@ -11,13 +11,15 @@ For one authorized, independent operation, choose the matching procedure.
 If the whole result needs more than one procedure, use Coordinated work before starting any part.
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
-- [Review a prompt for risk](capabilities/prompt-risk-review.md) (load saved inputs first)
+- [Write an LLM-as-judge prompt or design and audit prompt evaluations](capabilities/judge-and-evals.md) (load saved inputs first)
+- [Review a prompt or agent boundary for risk](capabilities/prompt-risk-review.md) (load saved inputs first)
 - [Choose and apply a prompting technique](capabilities/technique-select.md) (save outputs for other capabilities)
 
-Use Coordinated work for Design an agent's context and tools, Write a prompt contract for an agent, Write or improve a prompt.
+Use Coordinated work for Design an agent's context, tools and component surface, Audit, author or synchronize durable project instruction files (`AGENTS.md`, `CLAUDE.md`), Write a prompt contract for an agent, Write, optimize or configure a single-call prompt.
 
-1. For a link marked **load saved inputs first**, call `coordinate` on `mprompting-coordinator`
-   with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.
+1. For a link marked **load saved inputs first**, or to revise a result the same procedure saved before,
+   call `coordinate` on `mprompting-coordinator` with action `inputs`, absolute project and
+   capability ID (the filename without .md) before opening it.
    CLI: `python "<skill-directory>/muro.py" inputs --project "<project>" --capability <id>`. Also use this check before
    changing files, sending data or saving a handoff, or if you need `<state_dir>`. For an active map,
    continue under Coordinated work.

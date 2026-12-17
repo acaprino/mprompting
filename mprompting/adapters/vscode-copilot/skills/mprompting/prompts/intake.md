@@ -332,9 +332,11 @@ this document.
 string, stating the minimal JSON shape or fields for each declared output key so
 downstream steps and smaller host models know its exact structure, and, for a
 mapped step, to submit them through the coordinator's `step`
-or `record` command with the step's `map_id` and `capability`. A capability may
-read earlier outputs from the returned `recorded_outputs` (or `<state_dir>/map.md`),
-but must state that the host does not edit `<state_dir>/map.md` or
+or `record` command with the step's `map_id` and `capability`. A capability
+reads earlier outputs only from the returned `recorded_outputs`, which hold what
+this step may use (its `reads`, its own earlier outputs and, within a map, the
+outputs no producer restricts). `<state_dir>/map.md` is the progress record, not
+an input. The body must state that the host does not edit `<state_dir>/map.md` or
 `<state_dir>/state.json`: the coordinator is their only writer. Never hardcode
 `.muro/` for a package slug or instruct a capability to write outputs into the map itself.
 
@@ -381,3 +383,7 @@ and the skill-to-intent mapping in `## Sources`.
 
 The output is AI-authored catalog data for the Harmonizer. Python will validate
 its shape and references, not invent, correct or infer its semantic classifications.
+
+When the source distinguishes evidence intended only for specific consumers,
+consider `restricted_handoff: true` on the producer. Name the allowed output
+keys in each consumer's `reads` and preserve restrictions on derived results.

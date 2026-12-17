@@ -3,8 +3,8 @@
     "slug": "mprompting",
     "name": "MPrompting",
     "command": "mprompting",
-    "version": "0.0.5",
-    "description": "Use when writing or fixing a prompt, system message or coding agent task, choosing a prompting technique or sampling settings, designing agent context and tools, or reviewing prompts for injection, disclosure, bias and unsupported answers. Symptoms include ignored instructions, inconsistent labels, broken formats, invented facts, repeated searches, wrong tool calls or skipped steps. Exclude shell prompts, code security audits and requests to perform the underlying translation, summary or coding task.",
+    "version": "0.0.6",
+    "description": "Use when writing, optimizing or configuring a prompt, system message, structured-output or extraction prompt, or coding-agent task contract; choosing a prompting or token-efficient reasoning technique; designing agent context, tool schemas or skill/subagent trigger descriptions; writing LLM-as-judge prompts or auditing prompt/RAG eval suites; auditing or authoring durable AGENTS.md and CLAUDE.md files; or reviewing prompts and tool boundaries for injection, leaking, bias and hallucinations. Symptoms include ignored rules, broken JSON, high token burn, wrong tool calls, drifting AGENTS.md, biased judges or skipped steps. Exclude shell prompts, non-LLM code security audits and running the underlying task.",
     "replaces": [
       "writing-great-prompt"
     ]
