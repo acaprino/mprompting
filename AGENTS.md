@@ -3,12 +3,12 @@
 ## Verifying MPrompting
 
 Edit the project through `mprompting.mp`. The plugin and marketplaces are generated.
-Keep the workflow call and `muro_ref` on the same MURO commit. Before a release
-make sure the commit is available upstream. Follow `docs/project-store.md#store-lab`
+Keep the workflow call and `muro_ref` on the same Mukade commit. Before a release
+make sure the commit is available upstream. Follow `factory/docs/project-store.md#store-lab`
 in that checkout. After intake or harmonization, trace each changed output to
 its consumer and check a nearby request that should take a different path.
 
-From this store, set `MURO_ROOT` to that checkout and `work` to a new temporary directory.
+From this store, set `MURO_ROOT` to the absolute path of `factory/` in that Mukade checkout and `work` to a new temporary directory.
 
 ```sh
 export MURO_ROOT PYTHONPATH="$MURO_ROOT" MURO_PROJECT="$work/project"
