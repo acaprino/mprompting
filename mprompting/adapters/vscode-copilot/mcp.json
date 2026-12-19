@@ -1,6 +1,6 @@
 {
   "servers": {
-    "mprompting-coordinator": {
+    "mprompting": {
       "type": "stdio",
       "command": "python",
       "args": [

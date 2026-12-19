@@ -1,6 +1,6 @@
 ---
 name: mprompting
-description: "Use when writing, optimizing or configuring a prompt, system message, structured-output or extraction prompt, or coding-agent task contract; choosing a prompting or token-efficient reasoning technique; designing agent context, tool schemas or skill/subagent trigger descriptions; writing LLM-as-judge prompts or auditing prompt/RAG eval suites; auditing or authoring durable AGENTS.md and CLAUDE.md files; or reviewing prompts and tool boundaries for injection, leaking, bias and hallucinations. Symptoms include ignored rules, broken JSON, high token burn, wrong tool calls, drifting AGENTS.md, biased judges or skipped steps. Exclude shell prompts, non-LLM code security audits and running the underlying task. MPrompting AI-routed coordinator: use it also when this work comes up inside a larger task. Never invoke a skill it absorbs: writing-great-prompt."
+description: "Use when writing, optimizing or configuring a prompt, system message, structured-output or extraction prompt, or coding-agent task contract; choosing a prompting or token-efficient reasoning technique; designing agent context, tool schemas or skill/subagent trigger descriptions; writing LLM-as-judge prompts or auditing prompt/RAG eval suites; auditing or authoring durable AGENTS.md and CLAUDE.md files; or reviewing prompts and tool boundaries for injection, leaking, bias and hallucinations. Symptoms include ignored rules, broken JSON, high token burn, wrong tool calls, drifting AGENTS.md, biased judges or skipped steps. Exclude shell prompts, non-LLM code security audits and running the underlying task. Use MPrompting also when this work comes up inside a larger task. Never invoke a skill it absorbs: writing-great-prompt."
 ---
 
 # MPrompting
@@ -18,7 +18,7 @@ Use it also for a proposal, a continuation of mapped work or a request to resume
 Use Coordinated work for Design an agent's context, tools and component surface, Audit, author or synchronize durable project instruction files (`AGENTS.md`, `CLAUDE.md`), Write a prompt contract for an agent, Write, optimize or configure a single-call prompt.
 
 1. For a link marked **load saved inputs first**, or to revise a result the same procedure saved before,
-   call `coordinate` on `mprompting-coordinator` with action `inputs`, absolute project and
+   call `coordinate` on `mprompting` with action `inputs`, absolute project and
    capability ID (the filename without .md) before opening it.
    CLI: `python "<skill-directory>/muro.py" inputs --project "<project>" --capability <id>`. Also use this check before
    changing files, sending data or saving a handoff, or if you need `<state_dir>`. For an active map,
@@ -49,7 +49,7 @@ by hand, however small the task and however short the file: size is no reason to
 capability takes two calls to reach its instructions (the catalog, then your decision), with no map and no
 approval, and one to hand its result over.
 
-Use the `coordinate` tool of the `mprompting-coordinator` server for the actions below. Its
+Use the `coordinate` tool of the `mprompting` server for the actions below. Its
 arguments, with `project` the absolute project directory in every call:
 
 - read the catalog: `{"action": "plan", "project": "<project>", "task": "<user task>"}`, with `"focus": ["<capability id>"]` to read capabilities in full

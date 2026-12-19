@@ -84,7 +84,7 @@ const serverRoot = fileURLToPath(new URL("./skills/mprompting", import.meta.url)
 const place = (value) => value.replaceAll("<package_root>", () => serverRoot);
 const servers = [
   {
-    "name": "mprompting-coordinator",
+    "name": "mprompting",
     "command": "python",
     "args": [
       "<package_root>/muro.py",

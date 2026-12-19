@@ -15,6 +15,15 @@ in the existing intake record. Include the observable result and what would
 disprove it. Report missing evidence instead of treating a tool's success
 message as proof. Keep the detailed procedure in its packaged source.
 
+## License declarations
+
+Accept a source that declares no license. Check the pinned license files, source
+headers, skill and package metadata and terms in the documentation. When no
+terms apply, omit `--license` and record `"license": "NOASSERTION"` in
+`sources.json`. Preserve notices and report the absence. It grants no rights
+to redistribute. When terms are present, verify them through the existing MIT
+or Apache-2.0 checks. Never omit a declaration to get past a failed check.
+
 ## Scope comes from the sources
 
 Owner Markdown under the package's `custom-instructions/` is additional intake
@@ -131,6 +140,15 @@ selected: read the credit files in a first preparation without the media, then
 select and declare it and have the intake prepared again. Do not declare media whose rights the source does not state,
 or a file under a license the gate refuses: name it and what the method loses
 without it as an unresolved gap for the owner.
+
+## Baseline for the test designer
+
+Record activation and negative examples before proposing delivery. For every
+source list original install prerequisites, implicit and explicit triggers,
+session lifetime, reset conditions, exceptions and observable effects. Cite
+original paths and passages. Include the first turn, a follow-up, a near miss
+and a case with no skill selected. Give the designer one falsifying example
+per added boundary. Mark unobserved installation behavior as a gap.
 
 ## Form of delivery
 
