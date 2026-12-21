@@ -1,0 +1,20 @@
+{
+  "name": "mprompting",
+  "interface": {
+    "displayName": "MPrompting"
+  },
+  "plugins": [
+    {
+      "name": "mprompting",
+      "source": {
+        "source": "local",
+        "path": "./mprompting/adapters/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

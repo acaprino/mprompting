@@ -1,0 +1,32 @@
+{
+  "policies": [],
+  "intents": [
+    {
+      "id": "prompt-crea",
+      "goal": "Trasformare un obiettivo in un prompt pronto da usare con criteri di riuscita.",
+      "exclude": "Svolgere il lavoro descritto nel testo o spiegarne il significato.",
+      "command": "prompt-crea",
+      "steps": [
+        "writing-great-prompt/skills/writing-great-prompt"
+      ]
+    },
+    {
+      "id": "prompt-rivedi",
+      "goal": "Correggere un prompt che viene ignorato o produce risultati incoerenti a partire da esempi.",
+      "exclude": "Analizzare istruzioni citate senza riscriverle.",
+      "command": "prompt-rivedi",
+      "steps": [
+        "writing-great-prompt/skills/writing-great-prompt"
+      ]
+    },
+    {
+      "id": "prompt-agente",
+      "goal": "Definire per un agente di sviluppo fasi, confini, strumenti e prove richieste.",
+      "exclude": "Avviare l'agente o implementare direttamente la modifica.",
+      "command": "prompt-agente",
+      "steps": [
+        "writing-great-prompt/skills/writing-great-prompt"
+      ]
+    }
+  ]
+}

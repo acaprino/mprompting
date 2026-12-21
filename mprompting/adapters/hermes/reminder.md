@@ -1,0 +1,1 @@
+Mukade reminder (MPrompting): invoke `mprompting` before covered work; skip only for trivial user-specified edits.

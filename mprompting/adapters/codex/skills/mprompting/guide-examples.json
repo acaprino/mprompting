@@ -1,0 +1,150 @@
+{
+  "examples": [
+    {
+      "title": "Optimize a prompt with a 3-pole variant frontier and structured JSON enforcement",
+      "task": "My Gemma-3-12B invoice extraction prompt on Ollama outputs broken JSON 20% of the time and burns too many tokens. Give me variants from max reliability to max token efficiency and tell me what enforces the JSON.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "prompt-craft",
+          "intent": "prompt.improve",
+          "reason": "Single-call extraction/JSON prompt repair and variant-frontier optimization for a small open-weight model.",
+          "needs": [
+            {
+              "requires": "technique-select",
+              "applies": false,
+              "reason": "Document field extraction is not a reasoning-scaffold task; prompt-craft handles extraction shapes and constrained-decoding rungs directly."
+            }
+          ]
+        }
+      ],
+      "reason": "Classify Gemma-3-12B as small open-weight instruct, extract the behavioral contract, apply extraction shapes and serving-stack constrained decoding, and present the 3-pole variant frontier with semantic diff.",
+      "questions": []
+    },
+    {
+      "title": "Choose a token-efficient reasoning pattern and write the prompt",
+      "task": "Write a prompt that decides whether a contract clause is enforceable, keeping reasoning token cost low without hurting accuracy, and pair it with an LLM-as-judge grader.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "technique-select",
+          "intent": "technique.choose-or-apply",
+          "reason": "The task asks for cost-aware reasoning before the verdict and names no technique."
+        },
+        {
+          "capability": "prompt-craft",
+          "intent": "prompt.write",
+          "reason": "Write the prompt on the chosen model-class and token-efficiency plan.",
+          "needs": [
+            {
+              "requires": "technique-select",
+              "applies": true,
+              "reason": "Multi-step cost-aware reasoning is requested and no technique was named."
+            }
+          ]
+        },
+        {
+          "capability": "judge-and-evals",
+          "intent": "eval.judge-prompt",
+          "reason": "Write an isolated binary LLM-as-judge prompt with evidence quoting and Cohen's kappa validation check for the drafted prompt."
+        }
+      ],
+      "reason": "Select the model-appropriate reasoning strategy first, draft the prompt from technique_plan, then build the isolated judge rubric reading prompt_draft.",
+      "questions": []
+    },
+    {
+      "title": "Audit AGENTS.md and hand a grounded task to a coding agent",
+      "task": "Audit our repository's AGENTS.md against pyproject.toml and CI for stale commands, then write a copy-ready prompt contract for a coding agent to migrate our settings module from YAML to TOML.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "project-instructions",
+          "intent": "instructions.audit",
+          "reason": "Verify durable AGENTS.md claims and commands against repository manifests and CI without editing it."
+        },
+        {
+          "capability": "prompt-contract",
+          "intent": "contract.new",
+          "reason": "Draft the copy-ready repository task contract reusing verified project_instructions commands and guardrails."
+        }
+      ],
+      "reason": "Audit durable project instructions first; prompt-contract then reads project_instructions so the one-off agent task uses verified test and build gates.",
+      "questions": []
+    },
+    {
+      "title": "Design an agent, calibrate its skill trigger and trace confused-deputy risks",
+      "task": "We are building a research agent that reads untrusted web pages and calls a Slack-post tool. Write its system prompt, calibrate its skill description so it doesn't overtrigger, and trace how a malicious web page could abuse its tools.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "agent-context",
+          "intent": "agent.context-design",
+          "step_id": "agent-context#1",
+          "reason": "Design the standing system prompt, verified-state persistence and input delimiters."
+        },
+        {
+          "capability": "agent-context",
+          "intent": "agent.component-surface",
+          "step_id": "agent-context#2",
+          "reason": "Calibrate the skill vs subagent boundary and 1024-char trigger description without emphasis escalation."
+        },
+        {
+          "capability": "prompt-risk-review",
+          "intent": "risk.adversarial",
+          "reason": "Trace untrusted web content into Slack tool arguments, authority transitions and external sink guards."
+        }
+      ],
+      "reason": "Design the standing context and calibrated skill trigger surface, then trace causal prompt-injection and confused-deputy tool paths over agent_context.",
+      "questions": []
+    },
+    {
+      "title": "A request that could mean two different prompts",
+      "task": "Write me a prompt for code review.",
+      "stack_tokens": [],
+      "status": "needs_clarification",
+      "selections": [],
+      "reason": "A prompt that asks a chat model to review a pasted diff and a task that sends a coding agent to review a repository on its own are different artifacts with different methods.",
+      "questions": [
+        "Will this prompt go to a model together with the code to review, or to an agent that inspects the repository and runs checks on its own?"
+      ]
+    },
+    {
+      "title": "A request outside the catalog",
+      "task": "Which papers on RAG evaluation came out this year?",
+      "stack_tokens": [],
+      "status": "no_match",
+      "selections": [],
+      "reason": "A literature lookup: the package writes, optimizes, evaluates and audits prompts and instructions, and holds no paper search.",
+      "questions": []
+    },
+    {
+      "title": "Contesto, incarico e controllo delle fonti",
+      "task": "Progetta il contesto di un agente di ricerca, scrivi il contratto operativo da incollare e controllalo per citazioni inventate.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "agent-context",
+          "intent": "agent.context-design",
+          "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti."
+        },
+        {
+          "capability": "prompt-contract",
+          "intent": "contract.new",
+          "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti."
+        },
+        {
+          "capability": "prompt-risk-review",
+          "intent": "risk.bias-and-factuality",
+          "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti."
+        }
+      ],
+      "reason": "Il contratto deve rispettare il contesto e la verifica finale riguarda le sue fonti.",
+      "questions": []
+    }
+  ]
+}

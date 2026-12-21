@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mprompting",
+  "version": "0.0.8",
+  "description": "Use when writing, optimizing or configuring a prompt, system message, structured-output or extraction prompt, or coding-agent task contract; choosing a prompting or token-efficient reasoning technique; designing agent context, tool schemas or skill/subagent trigger descriptions; writing LLM-as-judge prompts or auditing prompt/RAG eval suites; auditing or authoring durable AGENTS.md and CLAUDE.md files; or reviewing prompts and tool boundaries for injection, leaking, bias and hallucinations. Symptoms include ignored rules, broken JSON, high token burn, wrong tool calls, drifting AGENTS.md, biased judges or skipped steps. Exclude shell prompts, non-LLM code security audits and running the underlying task.",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json"
+    }
+  }
+}

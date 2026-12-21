@@ -1,0 +1,9 @@
+{
+  "writing-great-prompt": {
+    "repository": "https://github.com/pengqianhan/open-paper-skills",
+    "commit": "ece1b2946bc406353cbbab93e74be685b281b9aa",
+    "skills": {
+      "writing-great-prompt": "skills/writing-great-prompt/SKILL.md"
+    }
+  }
+}

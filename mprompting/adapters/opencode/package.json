@@ -1,0 +1,8 @@
+{
+  "name": "mprompting",
+  "version": "0.0.8",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  }
+}

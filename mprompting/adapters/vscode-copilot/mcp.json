@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "mprompting": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/mprompting/mukade.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

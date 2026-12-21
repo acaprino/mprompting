@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mprompting": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/mprompting/mukade.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

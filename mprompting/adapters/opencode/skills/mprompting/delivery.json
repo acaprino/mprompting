@@ -1,0 +1,315 @@
+{
+  "custom_instructions": {
+    "digest": "4c2bdf1ef9f22c8267c333616e57f6a889aac5e4feb8d52c243f8454d063da8b",
+    "files": {
+      "custom-instructions/ai-boundary/ai-boundary-auditor.md": "56178edb6a820d2566483e4ea02c93654c6fc53306234c559413509c94f47ffc",
+      "custom-instructions/ai-evaluation/ai-evaluation-auditor.md": "907da825459de9ba658fd6d06f09e7673bcdf336dd974574fb92b695fe8650d2",
+      "custom-instructions/component-design/SKILL.md": "9a0ad72a05bac4d0a4bc14dbc8ed95689f7337ad661116c486208f45460eeb81",
+      "custom-instructions/component-design/references/skills-vs-agents.md": "6b8174e794cd912cd9bb5a46fd6493a41e303dc8c367c974892cf3167ca6900b",
+      "custom-instructions/project-instructions/SKILL.md": "2b7cc1fc54b122878162374899efffcb18ccdc04d62ed6d37c4cd0991936d2da",
+      "custom-instructions/project-instructions/instructions-auditor.md": "87569236a71d439c9f2deec278d6afd4ff004dcce9dd9211cd5846e1f0ddeec3",
+      "custom-instructions/project-instructions/references/apply-method.md": "3fb6b0d1ddc81a2cc73f779bcfac42e99dbcbd8d5d2715da88544f47a0dc0e93",
+      "custom-instructions/project-instructions/references/instruction-loading.md": "b56b066a28782a4e51ecf088f7dd5aa8fcf4a0e151aaf84c1ba90ac6c494bfea",
+      "custom-instructions/project-instructions/references/output-economy.md": "3454a6fbf1cd129f3c9d4878b11ae594aa9ed5b9fdc1fb8f1ec46af6f4e7d83f",
+      "custom-instructions/project-instructions/references/test-suite-rules.md": "db85822ab8719d97e2d15cfaf917185c1d78aa4f8f325f7990e972ac8ef9fc65",
+      "custom-instructions/project-instructions/references/working-principles.md": "ae424fe7086a6cf132bd99d848cb913f72fe7cd35d771cb17ce790e647026c12",
+      "custom-instructions/prompt-engineering/SKILL.md": "bea303d78a2aa9c065b14ad1d04a98c85a9ddf515a63182b34dbfe1e5e439ba1",
+      "custom-instructions/prompt-engineering/prompt-engineer.md": "279ecad9c38c935b74cfb079c86dbb9fb00ae72acaef979c2ec930e735387f55",
+      "custom-instructions/prompt-engineering/prompt-optimize.md": "5e538d9c1a531e694c2c45dc4fd0a2a22a2c8b321a3f4952ebb086af6c9f08e8",
+      "custom-instructions/prompt-engineering/references/agent-instructions.md": "e9d8e4b24536cc18f5b78d8baa47fedf58e3ad64d057f7188bcbcd055ec4d32e",
+      "custom-instructions/prompt-engineering/references/empirical-notes.md": "39456ddfa2a0b10945327faa28743fe7bac2942e5ea42beb02d086af79f0c94e",
+      "custom-instructions/prompt-engineering/references/extraction-prompting.md": "4b68fe7b574e9ff68bada6de724517a21aae6ed3bb6582aadaeceb487d2ccade",
+      "custom-instructions/prompt-engineering/references/judge-prompting.md": "e3610ed6d483db4653fe76f603426d32b6e1aba558c4b78ea605d703fd60fa9a",
+      "custom-instructions/prompt-engineering/references/model-guidance.md": "1b9ba4a27c6b8c6a9fffa7a71556f2dff77088c9dcdb45a8af09af3b52f3098e",
+      "custom-instructions/prompt-engineering/references/prompting-foundations.md": "dff86d038d06209706713e490cb4c6886397b279aee149a38399420507e4e28c",
+      "custom-instructions/prompt-engineering/references/reasoning-patterns.md": "f17874e5a6c8cfb98d18ce176cdb4facf6f51471174d29e737248b6977266615",
+      "custom-instructions/prompt-engineering/references/structured-output.md": "755d4cbd953ad4f2b33cb0bbf7d83a6f88fd8a1e8b4e9358835644122fb27727"
+    },
+    "intake_only_paths": []
+  },
+  "decisions": [
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Introduction section (pages/introduction/*.en.mdx, pages/introduction.en.mdx), pages/guides/optimizing-prompts.en.mdx, pages/applications/workplace_casestudy.en.mdx and the Prompt Hub (pages/prompts/**)",
+      "form": "capability",
+      "targets": [
+        "prompt-craft"
+      ],
+      "reason": "Breadth: useful only when a prompt is being written or repaired. Timing: works as well loaded when the task arrives. Authority: none claimed. Cost of always-on: the tips alone are about 7,800 characters. On demand, harmonized with custom-instructions model-class branches."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Prompting Techniques section (pages/techniques.en.mdx, pages/techniques/*.en.mdx) and pages/guides/reasoning-llms.en.mdx",
+      "form": "capability",
+      "targets": [
+        "technique-select"
+      ],
+      "reason": "Eighteen technique pages plus the reasoning-models guide, loaded on demand and paired with custom-instructions/prompt-engineering/references/reasoning-patterns.md."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "AI Agents section (pages/agents.en.mdx, pages/agents/*.en.mdx), pages/guides/context-engineering-guide.en.mdx and pages/applications/function_calling.en.mdx",
+      "form": "capability",
+      "targets": [
+        "agent-context"
+      ],
+      "reason": "Applies only when an agentic system, standing context or tool schema is designed; loaded on demand alongside empirical agent-instructions and component-design references."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Risks & Misuses section (pages/risks.en.mdx, pages/risks/*.en.mdx) and the adversarial and truthfulness examples of the Prompt Hub",
+      "form": "capability",
+      "targets": [
+        "prompt-risk-review"
+      ],
+      "reason": "Loaded on demand for risk review, harmonized with causal untrusted-authority tracing from custom-instructions/ai-boundary/ai-boundary-auditor.md."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Models section (pages/models/**) and the guides on 4o image generation and Deep Research; the Applications recipes; the LLM Research Findings section and lists; the twelve notebooks (notebooks/*.ipynb); the site's index, about, courses and services pages",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Owner decision of 2026-12-05: notes on single legacy models, external application recipes, paper reading lists and API-key notebooks stay outside this package."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Course advertising blocks inside the selected pages (CoursesSection, CoursePromo, Callout with a discount code)",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Marketing, not method. The blocks stay inside the untouched packaged pages and no capability step carries them."
+    },
+    {
+      "source": "prompt-engineering-guide",
+      "content": "Translations (pages in thirteen languages, ar-pages/), the site's code (components/, pages/_app.tsx, pages/api/, theme and build files), the figures (img/), guides/ (first edition in Markdown), lecture/ (slides as PDF), README.md, CLAUDE.md and infographic-review.html",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Not selected: translations duplicate English, site code renders Next.js pages, guides/ duplicates pages/, figures lack third-party licences, lecture PDF is unused."
+    },
+    {
+      "source": "writing-great-prompt",
+      "content": "skills/writing-great-prompt/SKILL.md and references/prompt-contract.md",
+      "form": "capability",
+      "targets": [
+        "prompt-contract"
+      ],
+      "reason": "Seven-section repository-grounded task contract procedure for coding and reasoning agents, loaded on demand."
+    },
+    {
+      "source": "writing-great-prompt",
+      "content": "skills/writing-great-prompt/agents/openai.yaml and the other twenty skills of the repository",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Host-specific display wrapper replaced by Muro's multi-host discovery; other skills are outside intake scope."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/SKILL.md",
+      "content": "Working baseline, minimum intervention, 3-tier source of truth, 4-class model-class gate and reference router",
+      "form": "capability",
+      "targets": [
+        "prompt-craft",
+        "technique-select",
+        "judge-and-evals"
+      ],
+      "reason": "Prompt-specific gate (12 KB), not session-wide policy. Packaged as SKILL.source.md and opened on demand so every prompt, technique or judge task classifies the target model first."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/prompt-engineer.md",
+      "content": "Behavioral contract, semantic diff, prompt design framework, token/cache optimization, anti-patterns, 8-archetype rubric, epistemic status (Predicted/Measured/Verified) and prompt evals",
+      "form": "capability",
+      "targets": [
+        "prompt-craft",
+        "agent-context",
+        "prompt-risk-review",
+        "judge-and-evals"
+      ],
+      "reason": "39 KB specialist role specification. Scoped on demand to the capabilities that author, audit or evaluate prompts rather than claiming global session identity; ${CLAUDE_PLUGIN_ROOT} paths map to <package_root>/custom-instructions/prompt-engineering."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/prompt-optimize.md",
+      "content": "3-pole efficiency-vs-effectiveness Variant Frontier (Max effectiveness, Balanced, Max efficiency), diagnostic scorecard, cache-economics checks and behavioral change report",
+      "form": "capability",
+      "targets": [
+        "prompt-craft"
+      ],
+      "reason": "16 KB optimization workflow merged into prompt-craft (prompt.improve) on demand; legacy subagent spawn and /prompt-optimize slash wrapper are dropped for coexistence with Muro's single mprompting entry."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/prompting-foundations.md",
+      "content": "Product/Process/Performance lenses, defect-driven technique choice, input boundaries, example curation, grounding and eval separation",
+      "form": "capability",
+      "targets": [
+        "prompt-craft"
+      ],
+      "reason": "12 KB reference opened on demand by prompt-craft when repairing incomplete briefs, mixed inputs or ungrounded prompts."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/model-guidance.md",
+      "content": "Dated and quoted Anthropic, OpenAI, Google Gemini and Gemma prompting guidance and parameter constraints",
+      "form": "capability",
+      "targets": [
+        "prompt-craft"
+      ],
+      "reason": "17 KB vendor reference opened on demand before restating model-specific thinking, effort, prefill, temperature or schema settings."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/structured-output.md",
+      "content": "4-rung output-shape enforcement ladder, reason-then-format ordering, small open-weight constrained decoding and 4-metric output-shape evaluation",
+      "form": "capability",
+      "targets": [
+        "prompt-craft",
+        "judge-and-evals"
+      ],
+      "reason": "17 KB reference opened on demand whenever downstream code parses JSON, schemas, enums or templates, and when designing output-shape evals."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/extraction-prompting.md",
+      "content": "Per-task prompt shapes, failure modes, error taxonomy and small-model order of operations for NER, relation/event, document/table extraction and classification",
+      "form": "capability",
+      "targets": [
+        "prompt-craft",
+        "judge-and-evals"
+      ],
+      "reason": "15 KB reference opened on demand for extraction/classification prompts and their extraction eval suites."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/reasoning-patterns.md",
+      "content": "10 reasoning patterns plus 4 token-efficient patterns (Chain of Draft, Concise CoT, TALE token-budget, Sketch-of-Thought), model-class defaults and cost-aware selection",
+      "form": "capability",
+      "targets": [
+        "technique-select"
+      ],
+      "reason": "29 KB catalog opened on demand by technique-select, filling figure-omitted DAIR.AI gaps and adding token-efficiency patterns."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/judge-prompting.md",
+      "content": "Measured default LLM-as-judge prompt shape per model class, harmful judge additions to avoid, lever table and Cohen's kappa agreement check",
+      "form": "capability",
+      "targets": [
+        "judge-and-evals"
+      ],
+      "reason": "10 KB reference powering judge-and-evals (eval.judge-prompt) on demand."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/agent-instructions.md",
+      "content": "Empirical tool-description anatomy, agent system-prompt rules, guardrails-over-guidance in AGENTS.md/CLAUDE.md, per-model history scope and verified-state persistence",
+      "form": "capability",
+      "targets": [
+        "agent-context",
+        "project-instructions",
+        "judge-and-evals"
+      ],
+      "reason": "13 KB reference opened on demand for agent context, tool schemas, skill descriptions, durable project instruction files and agent evals."
+    },
+    {
+      "source": "custom-instructions/prompt-engineering/references/empirical-notes.md",
+      "content": "Measured curves and citations for persona effects, shot-count sweeps, delimiter sensitivity, constraint saturation, context rot and RAG abstention",
+      "form": "capability",
+      "targets": [
+        "prompt-craft",
+        "technique-select",
+        "agent-context",
+        "prompt-risk-review"
+      ],
+      "reason": "6.5 KB empirical appendix opened on demand when calibrating shot counts, delimiters, constraint budgets or RAG abstention."
+    },
+    {
+      "source": "custom-instructions/ai-boundary/ai-boundary-auditor.md",
+      "content": "Causal untrusted-input to authority-transition, model-generated tool argument, external sink guard and confused-deputy boundary audit",
+      "form": "capability",
+      "targets": [
+        "prompt-risk-review"
+      ],
+      "reason": "Merged on demand into prompt-risk-review (risk.adversarial); external Daodan defect-taxonomy and reviewer-common pointers are omitted for coexistence."
+    },
+    {
+      "source": "custom-instructions/ai-evaluation/ai-evaluation-auditor.md",
+      "content": "Evaluation validity audit: capability-to-case traceability, independent oracles, exemplar/retrieval leakage vs grounding, generator/judge independence and stochastic variance",
+      "form": "capability",
+      "targets": [
+        "judge-and-evals"
+      ],
+      "reason": "Merged on demand into judge-and-evals (eval.suite-design-or-audit), keeping its rule never to invoke external models to fabricate missing eval results."
+    },
+    {
+      "source": "custom-instructions/project-instructions/SKILL.md",
+      "content": "Durable AGENTS.md/CLAUDE.md authoring, host destination binding, repository preparation and sync parity method",
+      "form": "capability",
+      "targets": [
+        "project-instructions"
+      ],
+      "reason": "Packaged as SKILL.source.md and loaded on demand by project-instructions; Daodan work-controller, codebase-map, scientific pointer and LOOP-HARNESS sections are dropped for coexistence with Muro."
+    },
+    {
+      "source": "custom-instructions/project-instructions/instructions-auditor.md",
+      "content": "Audit-only claim classification (VERIFIED/PARTIALLY TRUE/INCORRECT/OBSOLETE/UNVERIFIED), duplication and transient-state detection in AGENTS.md/CLAUDE.md",
+      "form": "capability",
+      "targets": [
+        "project-instructions"
+      ],
+      "reason": "Loaded on demand by project-instructions (instructions.audit)."
+    },
+    {
+      "source": "custom-instructions/project-instructions/references/instruction-loading.md",
+      "content": "6-step host loading, import resolution, reload/new-session and guidance-vs-enforcement preflight",
+      "form": "capability",
+      "targets": [
+        "project-instructions"
+      ],
+      "reason": "Loaded on demand during project-instructions preflight."
+    },
+    {
+      "source": "custom-instructions/project-instructions/references/output-economy.md",
+      "content": "Concise durable obligations vs on-demand references and receipt-based token claims",
+      "form": "capability",
+      "targets": [
+        "project-instructions"
+      ],
+      "reason": "Loaded on demand by project-instructions; Daodan work-controller reference is omitted for coexistence."
+    },
+    {
+      "source": "custom-instructions/project-instructions/references/working-principles.md",
+      "content": "Reusable Working Principles block for projects lacking equivalent coding guidance",
+      "form": "capability",
+      "targets": [
+        "project-instructions"
+      ],
+      "reason": "Loaded on demand by project-instructions (instructions.author-or-sync) when bootstrapping new instruction files."
+    },
+    {
+      "source": "custom-instructions/project-instructions/references/test-suite-rules.md",
+      "content": "Project-derived test-policy completeness checklist and reusable test-suite rules block",
+      "form": "capability",
+      "targets": [
+        "project-instructions"
+      ],
+      "reason": "Loaded on demand by project-instructions when the target repository has or plans a test suite."
+    },
+    {
+      "source": "custom-instructions/project-instructions/references/apply-method.md",
+      "content": "Snapshot verification, non-destructive edits, inbound-link updates and post-edit re-audit",
+      "form": "capability",
+      "targets": [
+        "project-instructions"
+      ],
+      "reason": "Loaded on demand by project-instructions (instructions.author-or-sync); Daodan docs/superpowers and work-controller clauses are omitted for coexistence."
+    },
+    {
+      "source": "custom-instructions/component-design/SKILL.md",
+      "content": "Skill vs Agent decision flow and calibrated Description Engineering (TRIGGER WHEN, sibling-only DO NOT TRIGGER WHEN, 1024-char ceiling, no emphasis escalation)",
+      "form": "capability",
+      "targets": [
+        "agent-context"
+      ],
+      "reason": "Packaged as SKILL.source.md and loaded on demand by agent-context (agent.component-surface); legacy Claude marketplace manifest scaffolding is omitted for coexistence."
+    },
+    {
+      "source": "custom-instructions/component-design/references/skills-vs-agents.md",
+      "content": "Skill-vs-Agent decision matrix, real restructure patterns, anti-patterns and 1-skill-plus-N-agents combination pattern",
+      "form": "capability",
+      "targets": [
+        "agent-context"
+      ],
+      "reason": "Loaded on demand by agent-context (agent.component-surface)."
+    }
+  ]
+}
