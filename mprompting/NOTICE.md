@@ -1,4 +1,4 @@
-MPrompting v0.0.8 — Aggregated NOTICE
+MPrompting v0.0.9 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MPrompting:
 
